@@ -1,0 +1,1510 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black & Gold</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=Dancing+Script:wght@700&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #040404;
+      --ink-soft: #0b0c0f;
+      --ink-glow: #141515;
+      --gold: #cba35a;
+      --gold-soft: #e0c892;
+      --text: #f5f5f5;
+      --muted: #c7c7c7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(140% 120% at 50% -30%, rgba(255,255,255,0.05), rgba(0,0,0,0)),
+        radial-gradient(90% 80% at 20% 10%, rgba(255,255,255,0.03), rgba(0,0,0,0)),
+        radial-gradient(90% 80% at 80% 10%, rgba(255,255,255,0.03), rgba(0,0,0,0)),
+        linear-gradient(145deg, #020202 0%, #0b0b0f 45%, #050506 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .frame {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 18px;
+    }
+    .brand {
+      min-width: 170px;
+      min-height: 26px;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      font-weight: 900;
+      flex-wrap: nowrap;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow:
+        0 12px 28px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      color: #0f1115;
+      backdrop-filter: saturate(160%) blur(8px);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variation-settings: "wght" 900;
+    }
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      color: #0f1115;
+      white-space: nowrap;
+      font-weight: 900;
+      font-variation-settings: "wght" 900;
+    }
+    .nav-links a:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: #000000;
+      transform: translateY(-1px);
+    }
+    .signature-banner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Dancing Script", "Brush Script MT", cursive;
+      font-size: clamp(72px, 18vw, 200px);
+      color: #ffffff;
+      letter-spacing: 0.06em;
+      text-shadow: 0 10px 40px rgba(0,0,0,0.55);
+      pointer-events: none;
+      z-index: 24;
+      transform: translate(-50%, -50%) translate(var(--sig-x, 0px), var(--sig-y, 0px)) scale(var(--sig-scale, 1));
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+    .signature-banner .signature-logo {
+      width: clamp(480px, 68vw, 1240px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 10px 40px rgba(0,0,0,0.55));
+    }
+    .giant-s {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 70vw;
+      max-width: 760px;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%) scale(6);
+      background: url("test S.svg") center / contain no-repeat;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 18px 40px rgba(0,0,0,0.5));
+      transition: opacity 0.15s ease;
+    }
+    main { overflow: hidden; }
+    .above-fold-spacer {
+      height: 60vh;
+      max-height: 70vh;
+    }
+    h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-shadow: 0 12px 28px rgba(0,0,0,0.55);
+    }
+    .lead { color: var(--muted); margin: 0 0 20px; max-width: 640px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid rgba(203,163,90,0.5);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(203,163,90,0.32), rgba(4,4,4,0.7));
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.18);
+      color: var(--muted);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 45px rgba(0,0,0,0.5); }
+    .logo-slot {
+      position: relative;
+      width: min(320px, 70vw);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 32px;
+      border: 1px solid rgba(203,163,90,0.35);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(70% 70% at 50% 35%, rgba(203,163,90,0.08), rgba(0,0,0,0)),
+                  linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 30px 80px rgba(0,0,0,0.45);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .logo-slot::after {
+      content: "Logo Placeholder";
+      letter-spacing: 0.24em;
+      color: rgba(203,163,90,0.7);
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      padding: 140px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: center;
+    }
+    #what-we-do { margin-top: 120px; }
+    #services {
+      min-height: auto;
+      padding: 60px 0 100px; /* pull section higher and reduce empty space */
+      scroll-margin-top: 5px; /* smaller offset to bring heading closer to the sticky header */
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+      color: #fdfdfd;
+      text-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    .section-head .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .card {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(150deg, rgba(255,255,255,0.03), rgba(4,4,4,0.85));
+      box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(203,163,90,0.35); }
+    .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
+    .card p { margin: 0; color: var(--muted); }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .panel {
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .panel strong { color: var(--gold); }
+    .list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .list li { color: var(--muted); }
+    .cta-banner {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(203,163,90,0.3);
+      background: linear-gradient(120deg, rgba(203,163,90,0.16), rgba(4,4,4,0.9));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta-banner p { margin: 0; color: var(--text); }
+    #upcoming-projects {
+      min-height: auto;
+      padding: 70px 0 90px;
+      scroll-margin-top: 60px;
+      margin-top: 180px;
+    }
+    .projects-shell {
+      width: 100vw;
+      margin: 18px calc(50% - 50vw) 0;
+      position: relative;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      min-height: 88vh;
+    }
+    @media (max-width: 760px) {
+      .projects-grid { grid-template-columns: 1fr; min-height: auto; }
+    }
+    .projects-heading {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      z-index: 3;
+      text-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    }
+    .projects-heading h2 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 54px);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fdfdfd;
+    }
+    .project-tile {
+      position: relative;
+      height: 88vh;
+      overflow: hidden;
+      border: none;
+      background: #050505;
+      isolation: isolate;
+    }
+    .project-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) brightness(0.7);
+    }
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .project-overlay-left {
+      place-items: end start;
+    }
+    .project-overlay-left img {
+      justify-self: start;
+      align-self: end;
+      transform: translate(0vw, 8vh);
+    }
+    .project-overlay img {
+      max-width: 350px;
+      width: 83%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0,0,0,0.65));
+    }
+    .project-overlay-left img {
+      max-width: 480px;
+      width: 120%;
+    }
+    .lets-title {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: clamp(32px, 6vw, 42px);
+      letter-spacing: 0.02em;
+      color: #fdfdfd;
+      text-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    #lets-talk {
+      padding-top: 140px;
+      padding-bottom: 40px;
+      min-height: auto;
+      justify-content: flex-start;
+    }
+    #lets-talk .frame {
+      max-width: 1200px;
+      width: min(92vw, 1200px);
+    }
+    .mail-shell {
+      width: min(88vw, 720px);
+      max-width: 720px;
+      margin: 50px auto 0;
+      background: #f9fafc;
+      color: #0f1115;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow:
+        0 22px 60px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      overflow: hidden;
+      perspective: 1400px;
+      backdrop-filter: blur(6px);
+    }
+    .mail-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.68, -0.25, 0.27, 1.25);
+      min-height: 420px;
+    }
+    .mail-card.sent {
+      transform: rotateY(180deg);
+    }
+    .mail-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 18px 22px;
+    }
+    .mail-front {
+      background: #f9fafc;
+      color: #0f1115;
+    }
+    .mail-back {
+      transform: rotateY(180deg);
+      background: #f9fafc;
+      color: #0f1115;
+      border-left: 1px solid rgba(0,0,0,0.04);
+      border-top: 1px solid rgba(255,255,255,0.7);
+      border-right: 1px solid rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .mail-back-content {
+      display: grid;
+      gap: 8px;
+      padding: 44px 28px 32px;
+      margin: 18px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 10px 32px rgba(0,0,0,0.12);
+    }
+    .mail-back-title {
+      font-size: clamp(26px, 5vw, 32px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0f1115;
+    }
+    .mail-back-sub {
+      color: #5c6370;
+      font-size: 16px;
+    }
+    .mail-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #f3f4f6 0%, #e7e8eb 100%);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .mail-bar .mail-label {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5c6370;
+    }
+    .mail-field, .mail-body {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .mail-body {
+      align-items: start;
+      padding-bottom: 12px;
+    }
+    .mail-label {
+      font-weight: 700;
+      color: #4f5561;
+      font-size: 14px;
+    }
+    .mail-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: #ffffff;
+      font-size: 15px;
+      color: #0f1115;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 1px 0 rgba(0,0,0,0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mail-input:focus,
+    .mail-body textarea:focus {
+      outline: none;
+      border-color: #4a8bff;
+      box-shadow: 0 0 0 3px rgba(74,139,255,0.15);
+    }
+    .mail-input.locked {
+      background: #f1f3f6;
+      font-weight: 800;
+      border-style: dashed;
+      cursor: not-allowed;
+      color: #1f232b;
+    }
+    .mail-body textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      color: #0f1115;
+      resize: vertical;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 1px 0 rgba(0,0,0,0.03);
+    }
+    .mail-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 16px 12px;
+      background: #f9fafc;
+    }
+    .mail-actions .btn {
+      background: linear-gradient(180deg, #4fa3ff 0%, #2f82ff 100%);
+      border-color: rgba(47,130,255,0.9);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    .mail-actions .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.36);
+    }
+    .mail-actions .btn.disabled,
+    .mail-actions .btn.disabled:hover {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .mail-field,
+      .mail-body {
+        grid-template-columns: 1fr;
+      }
+      .mail-label {
+        align-self: start;
+      }
+    }
+    .services-hero { text-align: center; }
+    .services-title { font-size: clamp(32px, 6vw, 42px); margin: 0; letter-spacing: 0.02em; }
+    .services-sub { margin: 8px auto 12px; color: var(--muted); max-width: 540px; }
+    .tab-cluster {
+      position: relative;
+      height: 180px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .service-tab {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--w, 280px);
+      height: 180px;
+      transform: translate(-50%, -50%);
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: #ffffff;
+      box-shadow:
+        0 12px 30px rgba(0,0,0,0.25),
+        0 20px 40px rgba(0,0,0,0.35);
+      color: #0f1115;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      align-items: start;
+      user-select: none;
+    }
+    .service-tab * { user-select: none; }
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f5f5f5;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+    .tab-title {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      text-transform: uppercase;
+      font-size: 16px;
+    }
+    .tab-body {
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #2d2d2d;
+      text-align: center;
+    }
+    /* Pinned What We Do */
+    #what-we-do { padding: 80px 0; }
+    .wwd-hero { text-align: center; margin-bottom: 10px; }
+    .wwd-hero h2 { margin: 0; font-size: clamp(32px, 6vw, 42px); letter-spacing: 0.02em; }
+    .wwd-hero .muted { color: var(--muted); }
+    .wwd-shell {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .wwd-track {
+      position: relative;
+      min-height: 260px;
+      user-select: none;
+    }
+    .wwd-viewport {
+      overflow: visible;
+      padding: 6px 40px 4px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .wwd-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      min-width: 520px;
+      max-width: 560px;
+      flex: 0 0 560px;
+      border-radius: 18px;
+      border: 1px solid rgba(203,163,90,0.7);
+      background: linear-gradient(150deg, #050505 0%, #0b0b0f 60%, #060607 100%);
+      box-shadow:
+        0 20px 45px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(255,255,255,0.04),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      padding: 18px;
+      color: #f5f5f5;
+      overflow: hidden;
+      transition: transform 0.45s ease, opacity 0.3s ease;
+      user-select: none;
+    }
+    .wwd-card::before { content: none; }
+    .wwd-card.active {
+      box-shadow:
+        0 26px 70px rgba(0,0,0,0.65),
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 0 30px rgba(203,163,90,0.35),
+        0 0 12px rgba(203,163,90,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .wwd-card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      text-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      font-weight: 800;
+    }
+    .wwd-card p {
+      margin: 0;
+      color: rgba(245,245,245,0.86);
+      font-size: 15px;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+    .wwd-nav {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .wwd-arrow {
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, color 0.15s ease;
+      text-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .wwd-arrow:hover { transform: translateY(-1px); color: #e6e6e6; }
+    /* Who We Are full-bleed slider */
+    #who-we-are {
+      padding: 80px 0 0;
+      margin-top: 80px;
+      min-height: 90vh;
+      scroll-snap-align: start;
+    }
+    .who-shell {
+      position: relative;
+      width: 100%;
+      height: 88vh;
+      max-height: 88vh;
+      overflow: hidden;
+      background: #050505;
+      color: #fff;
+      user-select: none;
+    }
+    .who-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.7, 0.1, 0.2, 1);
+      will-change: transform;
+    }
+    .who-slide {
+      position: relative;
+      min-width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: center / cover no-repeat;
+      isolation: isolate;
+    }
+    .who-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(0,0,0,0.4), transparent 35%), linear-gradient(120deg, rgba(0,0,0,0.7), rgba(0,0,0,0.65));
+      z-index: 1;
+    }
+    .who-heading {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      margin: 0;
+      font-size: clamp(48px, 8vw, 86px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 4;
+      text-shadow: 0 18px 44px rgba(0,0,0,0.65);
+      pointer-events: none;
+    }
+    .who-content {
+      position: absolute;
+      inset: auto 32px 46px 32px;
+      display: grid;
+      align-content: end;
+      gap: 18px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .who-copy {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.3;
+      text-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .who-copy .highlight {
+      position: relative;
+      color: #ffffff;
+      background: transparent;
+      isolation: isolate;
+      display: inline-block;
+    }
+    .who-copy .highlight::after {
+      content: "";
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 50%;
+      height: 0.9em;
+      transform: translateY(-50%) rotate(-1deg);
+      background: linear-gradient(90deg, rgba(84,164,255,0.92), rgba(137,194,255,0.88));
+      border-radius: 5px;
+      z-index: -1;
+      box-shadow:
+        0 2px 8px rgba(0,0,0,0.25),
+        0 0 0 3px rgba(0,0,0,0.05);
+    }
+    .who-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 3;
+    }
+    .who-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.32);
+      opacity: 0.75;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      pointer-events: auto;
+    }
+    .who-dot.active {
+      background: #ffffff;
+      opacity: 1;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.18);
+    }
+    .who-gesture {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    @media (max-width: 900px) {
+      .who-content { inset: auto 22px 30px 22px; }
+      .who-heading { left: 22px; top: 22px; font-size: clamp(42px, 11vw, 64px); }
+      .who-copy { font-size: clamp(20px, 5vw, 28px); }
+    }
+    @media (max-width: 640px) {
+      .who-copy { max-width: 90vw; }
+      .who-shell { height: 86vh; max-height: 86vh; }
+    }
+    .foot {
+      padding: 24px 0 36px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: rgba(0,0,0,0.6);
+    }
+    .foot .frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .foot .foot-address {
+      font-size: 8px;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+    @media (max-width: 720px) {
+      .nav { padding: 14px 0; }
+      .nav-links { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="giant-s" id="giant-s" aria-hidden="true"></div>
+  <header>
+    <div class="frame nav">
+      <div class="brand" aria-hidden="true"></div>
+      <nav class="nav-links">
+        <a href="#what-we-do">What We Do</a>
+        <a href="#who-we-are">Who We Are</a>
+        <a href="#services">Services</a>
+        <a href="#upcoming-projects">Projects</a>
+        <a href="#lets-talk">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="signature-banner" id="signature">
+      <img class="signature-logo" src="pros--cons-high-resolution-logo-transparent (1).png" alt="Pros and Cons logo">
+    </div>
+    <div class="above-fold-spacer" aria-hidden="true"></div>
+
+    <section id="what-we-do">
+      <div class="wwd-hero">
+        <h2>What We Do</h2>
+        <span class="muted">The licensed activities we do.</span>
+      </div>
+      <div class="wwd-shell">
+        <div class="wwd-viewport">
+          <div class="wwd-track" id="wwd-track">
+            <div class="wwd-card">
+              <h3>Businessmen Services</h3>
+              <p>Includes comprehensive business support services, providing all essential secretarial and administrative functions—ranging from the preparation and formal documentation of meeting records to the coordination of internal affairs. This encompasses the organization of corporate communications and statements, the arrangement of high-level meetings with external partners, as well as the full management of travel logistics, including flight, vehicle, and hotel bookings.</p>
+            </div>
+            <div class="wwd-card">
+              <h3>Marketing Management</h3>
+              <p>Includes firms that support businesses in strategically marketing their products and services to attract and retain customers. Services encompass advisory on market planning, pricing strategies, and distribution channels, as well as comprehensive digital marketing solutions utilizing modern digital platforms to promote offerings to both consumers and enterprises. Such firms strictly operate in an advisory and promotional capacity and are not permitted to sell the products or services they market.</p>
+            </div>
+            <div class="wwd-card">
+              <h3>Investment consultancy</h3>
+              <p>Includes the provision of sophisticated financial advisory services to individuals and businesses, offering strategic guidance on investment opportunities, risk mitigation, and portfolio optimization. Investment consultancy empowers clients to make informed, high-confidence decisions designed to enhance returns while effectively managing exposure across diverse market conditions.</p>
+            </div>
+            <div class="wwd-card">
+              <h3>Content Portal</h3>
+              <p>Includes firms that operate online platforms serving as curated portals that connect buyers with sellers and service providers with end users, facilitating commercial interactions and deal-making. Their role is strictly limited to brokerage and intermediary functions, excluding any involvement in the final execution of transactions. These firms are expressly prohibited from conducting business on their own behalf.
+</p>
+            </div>
+            <div class="wwd-card">
+              <h3>Internet Marketing</h3>
+              <p>This activity encompasses the promotion of products and services across digital channels—including social media, search engines, email, and dedicated web platforms. Internet marketing enables businesses to expand their reach, strengthen brand visibility, and generate qualified leads with exceptional efficiency and cost-effectiveness.
+</p>
+            </div>
+            <div class="wwd-card">
+              <h3>Portal</h3>
+              <p>Includes firms that operate online platforms serving as gateways that connect buyers with sellers, and service providers with end users, enabling them to initiate and negotiate commercial transactions. The role of these firms is strictly limited to brokerage and facilitation, without participating in or finalizing transactions on behalf of the parties. They are expressly prohibited from conducting any commercial activity for their own account.
+</p>
+            </div>
+            <div class="wwd-card">
+              <h3>Advertising Researches</h3>
+              <p>Includes providing advertising organizations with strategic advisory and support in the development of persuasive advertising campaigns and the placement of such campaigns across media channels to influence consumer behavior. This activity also encompasses the use of advanced research methodologies designed to enhance the effectiveness and efficiency of advertising initiatives.  </p>
+            </div>
+          </div>
+        </div>
+        <div class="wwd-nav">
+          <button class="wwd-arrow" id="wwd-prev" aria-label="Previous card">&#9664;</button>
+          <button class="wwd-arrow" id="wwd-next" aria-label="Next card">&#9654;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="who-we-are" class="who-we-are">
+      <div class="who-shell">
+        <h2 class="who-heading">Who We Are</h2>
+        <div class="who-track" id="who-track">
+          <article class="who-slide" data-base="true" style="background-image: url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80');">
+            <div class="who-content">
+              <p class="who-copy">We combine <span class="highlight">financial intelligence</span> and <span class="highlight">strategic marketing</span> into one seamless ecosystem designed to drive measurable growth.</p>
+            </div>
+            <div class="who-gesture"></div>
+          </article>
+          <article class="who-slide" data-base="true" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80');">
+            <div class="who-content">
+              <p class="who-copy">Through our expertise, we turn information into strategy, strategy into action, and action into <span class="highlight">long-term success</span> .</p>
+            </div>
+            <div class="who-gesture"></div>
+          </article>
+          <article class="who-slide" data-base="true" style="background-image: url('https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1600&q=80');">
+            <div class="who-content">
+              <p class="who-copy">We work across time zones, moving fast without noise. Expect <span class="highlight">clear decisions</span>, <span class="highlight">decisive moves</span>, and teams that feel in-sync.</p>
+            </div>
+            <div class="who-gesture"></div>
+          </article>
+          <article class="who-slide" data-base="true" style="background-image: url('https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=1600&q=80');">
+            <div class="who-content">
+              <p class="who-copy">Partners for those who want to reach audiences, optimize performance, and unlock <span class="highlight">new market opportunities</span>.</p>
+            </div>
+            <div class="who-gesture"></div>
+          </article>
+        </div>
+        <div class="who-dots" id="who-dots">
+          <button class="who-dot active" aria-label="Slide 1"></button>
+          <button class="who-dot" aria-label="Slide 2"></button>
+          <button class="who-dot" aria-label="Slide 3"></button>
+          <button class="who-dot" aria-label="Slide 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="frame services-hero">
+        <h2 class="services-title">Services</h2>
+        <p class="services-sub">The services we provide as a business.</p>
+        <div class="tab-cluster">
+          <div class="service-tab" data-x="-360" data-y="-70" data-rot="0" data-depth="5" style="--w: 280px;">
+            <div class="tab-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="tab-title">Business Support Service</div>
+            <div class="tab-body">Streamlining operations and supporting business leaders through reliable professional services.</div>
+          </div>
+          <div class="service-tab" data-x="0" data-y="-40" data-rot="-0.3" data-depth="4" style="--w: 300px;">
+            <div class="tab-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="tab-title">Consultancy</div>
+            <div class="tab-body">Guiding informed financial decisions through expert analysis and strategic market insights.</div>
+          </div>
+          <div class="service-tab" data-x="360" data-y="-60" data-rot="0.4" data-depth="6" style="--w: 260px;">
+            <div class="tab-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="tab-title">Sales & Marketing</div>
+            <div class="tab-body">Promoting brands online through performance-focused strategies that expand reach efficiently.</div>
+          </div>
+          <div class="service-tab" data-x="-250" data-y="120" data-rot="0.2" data-depth="3" style="--w: 260px;">
+            <div class="tab-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="tab-title">E-Commerce</div>
+            <div class="tab-body">Building digital portals that connect users, services, and opportunities across markets.</div>
+          </div>
+          <div class="service-tab" data-x="250" data-y="140" data-rot="-0.4" data-depth="7" style="--w: 300px;">
+            <div class="tab-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="tab-title">Investment</div>
+            <div class="tab-body">Guiding informed financial decisions through expert analysis and strategic market insights.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="upcoming-projects">
+      <div class="projects-shell">
+        <div class="projects-heading">
+          <h2>Upcoming Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <div class="project-tile">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80" alt="Glass financial tower with city lights at dusk">
+            <div class="project-overlay project-overlay-left">
+              <img src="derinvestor logo white.svg" alt="Der Investor logo">
+            </div>
+          </div>
+          <div class="project-tile">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="Stock market charts displayed on multiple monitors">
+            <div class="project-overlay">
+              <img src="Copy of logos-2.svg" alt="Equity Watch logo">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lets-talk">
+      <div class="frame">
+        <h2 class="lets-title">Let's Talk</h2>
+        <div class="mail-shell">
+          <div class="mail-card" id="mail-card">
+            <div class="mail-face mail-front">
+              <div class="mail-bar">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <div class="mail-label">New Message</div>
+              </div>
+              <div class="mail-field">
+                <span class="mail-label">To:</span>
+                <span class="mail-input locked">info@prosandcons.ae</span>
+              </div>
+              <div class="mail-field">
+                <label class="mail-label" for="mail-subject">Subject:</label>
+                <input id="mail-subject" class="mail-input" type="text" value="We want to work with you" aria-label="Email subject">
+              </div>
+              <div class="mail-body">
+                <label class="mail-label" for="mail-body">Message:</label>
+                <textarea id="mail-body" placeholder="" aria-label="Email body"></textarea>
+              </div>
+              <div class="mail-actions">
+                <a class="btn" id="mail-send" href="mailto:info@prosandcons.ae?subject=We%20want%20to%20work%20with%20you">Send</a>
+              </div>
+            </div>
+            <div class="mail-face mail-back">
+              <div class="mail-bar">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <div class="mail-label">Sent</div>
+              </div>
+              <div class="mail-back-content">
+                <div class="mail-back-title">Message sent.</div>
+                <div class="mail-back-sub">We will reach out to you shortly.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="frame">
+      <div>Crafted by Goldberg Weitz Strategies LLC. Designed for Pros and Cons FZ-LLC.</div>
+      <div class="foot-address">Pros and Cons FZ-LLC · CWEP0510, Al Shohada Road, AL Hamra INdustrial Zone-FZ, Ras Al Khaimah, UAE.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const giant = document.getElementById("giant-s");
+      if (!giant) return;
+      function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+      function update() {
+        const y = window.scrollY;
+        const span = 900;
+        const t = clamp(y / span, 0, 1.1);
+        const scale = 6 - 5.2 * t;
+        const opacity = clamp(1 - t * 1.1, 0, 1);
+        giant.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        giant.style.opacity = opacity;
+      }
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    })();
+
+    (function() {
+      const signature = document.getElementById("signature");
+      const brand = document.querySelector(".brand");
+      if (!signature || !brand) return;
+
+      const span = 260; // scroll distance to tuck the signature into the header
+      let startCenter = { x: 0, y: 0 };
+      let pending = false;
+
+      function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+      function measure() {
+        signature.style.setProperty("--sig-x", "0px");
+        signature.style.setProperty("--sig-y", "0px");
+        signature.style.setProperty("--sig-scale", "1");
+        const rect = signature.getBoundingClientRect();
+        startCenter = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      }
+
+      function update() {
+        pending = false;
+        const t = clamp(window.scrollY / span, 0, 1);
+        const brandRect = brand.getBoundingClientRect();
+        const targetX = brandRect.left + brandRect.width / 2;
+        const targetY = brandRect.top + brandRect.height / 2;
+        signature.style.setProperty("--sig-x", `${(targetX - startCenter.x) * t}px`);
+        signature.style.setProperty("--sig-y", `${(targetY - startCenter.y) * t}px`);
+        const scale = 1 - 0.82 * t; // shrink a bit more so the logo sits smaller in the header
+        signature.style.setProperty("--sig-scale", scale.toFixed(3));
+        const opacity = clamp(1 - t * 0.08, 0.85, 1);
+        signature.style.opacity = opacity.toFixed(2);
+      }
+
+      function requestUpdate() {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(update);
+      }
+
+      measure();
+      update();
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", () => { measure(); requestUpdate(); });
+    })();
+
+    (function() {
+      const section = document.getElementById("services");
+      const tabs = Array.from(document.querySelectorAll(".service-tab"));
+      if (!section || !tabs.length) return;
+      function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+      function update() {
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const startLine = vh / 2; // top hits center
+        const totalSpan = startLine + rect.height; // from start to bottom hitting top
+        const t = clamp((startLine - rect.top) / totalSpan, 0, 1.25);
+        const spread = clamp(1.4 - t * 0.85, 0.18, 1.4); // wider initial separation, cluster as you scroll away
+        const scale = clamp(1 - t * 0.05, 0.85, 1);
+        const fade = clamp(1 - t * 0.35, 0.5, 1);
+        const offsetX = -60; // nudge cluster left to better center in frame
+        tabs.forEach(tab => {
+          const baseX = Number(tab.dataset.x || 0);
+          const baseY = Number(tab.dataset.y || 0);
+          const rot = Number(tab.dataset.rot || 0);
+          const depth = Number(tab.dataset.depth || 1);
+          tab.style.transform = `translate(${baseX * spread + offsetX}px, ${baseY * spread}px) scale(${scale}) rotate(${rot}deg)`;
+          tab.style.opacity = fade;
+          tab.style.zIndex = 10 + depth;
+        });
+      }
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    })();
+
+    (function() {
+      const track = document.getElementById("wwd-track");
+      const prev = document.getElementById("wwd-prev");
+      const next = document.getElementById("wwd-next");
+      const viewport = document.querySelector(".wwd-viewport");
+      const cards = track ? Array.from(track.children) : [];
+      if (!track || !cards.length) return;
+
+      let index = 0;
+      const gap = 24;
+      let timer;
+      let touchStartX = null;
+      let touchStartY = null;
+      let pointerStartX = null;
+      let pointerStartY = null;
+      let swipeActive = false;
+
+      function layout() {
+        const cardWidth = cards[0].offsetWidth;
+        const viewWidth = viewport ? viewport.clientWidth : cardWidth;
+        const centerOffset = (viewWidth - cardWidth) / 2;
+        const n = cards.length;
+        cards.forEach((card, i) => {
+          let diff = (i - index + n) % n;
+          if (diff > n / 2) diff -= n; // choose shortest direction
+          const x = centerOffset + diff * (cardWidth + gap);
+          const scale = diff === 0 ? 1.05 : 0.92;
+          const opacity = diff === 0 ? 1 : 0.65;
+          card.style.transform = `translate(${x}px, 0) scale(${scale})`;
+          card.style.opacity = opacity;
+          card.style.zIndex = 20 - Math.abs(diff);
+          card.classList.toggle("active", diff === 0);
+          card.onclick = () => {
+            if (diff > 0) slideTo(index + 1);
+            else if (diff < 0) slideTo(index - 1);
+          };
+        });
+      }
+
+      function slideTo(idx) {
+        index = (idx + cards.length) % cards.length;
+        layout();
+        resetTimer();
+      }
+
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => slideTo(index + 1), 10000);
+      }
+
+      prev?.addEventListener("click", () => slideTo(index - 1));
+      next?.addEventListener("click", () => slideTo(index + 1));
+      window.addEventListener("resize", () => layout());
+
+      function handleSwipe(dx, dy) {
+        const threshold = 40;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > threshold) {
+          if (dx < 0) slideTo(index + 1);
+          else slideTo(index - 1);
+        }
+      }
+
+      function startSwipe(x, y) {
+        swipeActive = true;
+        pointerStartX = x;
+        pointerStartY = y;
+      }
+
+      function endSwipe(x, y) {
+        if (!swipeActive || pointerStartX === null || pointerStartY === null) return;
+        const dx = x - pointerStartX;
+        const dy = y - pointerStartY;
+        handleSwipe(dx, dy);
+        swipeActive = false;
+        pointerStartX = null;
+        pointerStartY = null;
+      }
+
+      function onTouchStart(e) {
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        startSwipe(t.clientX, t.clientY);
+      }
+
+      function onTouchEnd(e) {
+        if (touchStartX === null || touchStartY === null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        handleSwipe(dx, dy);
+        touchStartX = null;
+        touchStartY = null;
+        swipeActive = false;
+      }
+
+      function onPointerDown(e) {
+        startSwipe(e.clientX, e.clientY);
+      }
+
+      function onPointerUp(e) {
+        endSwipe(e.clientX, e.clientY);
+      }
+
+      viewport?.addEventListener("touchstart", onTouchStart, { passive: true });
+      viewport?.addEventListener("touchend", onTouchEnd, { passive: true });
+      viewport?.addEventListener("pointerdown", onPointerDown);
+      viewport?.addEventListener("pointerup", onPointerUp);
+      track?.addEventListener("pointerdown", onPointerDown);
+      track?.addEventListener("pointerup", onPointerUp);
+      cards.forEach(card => {
+        card.addEventListener("pointerdown", onPointerDown);
+        card.addEventListener("pointerup", onPointerUp);
+        card.addEventListener("pointerleave", () => { swipeActive = false; });
+        card.addEventListener("touchstart", onTouchStart, { passive: true });
+        card.addEventListener("touchend", onTouchEnd, { passive: true });
+      });
+
+      layout();
+      resetTimer();
+    })();
+
+    (function() {
+      const mailCard = document.getElementById("mail-card");
+      const sendButton = document.getElementById("mail-send");
+      if (mailCard && sendButton) {
+        sendButton.addEventListener("click", (e) => {
+          if (sendButton.classList.contains("disabled")) {
+            e.preventDefault();
+            return;
+          }
+          e.preventDefault();
+          mailCard.classList.add("sent");
+          // Let the flip play, then trigger the mail client
+          setTimeout(() => {
+            window.location.href = sendButton.href;
+          }, 450);
+        });
+      }
+    })();
+
+    (function() {
+      const track = document.getElementById("who-track");
+      const dots = Array.from(document.querySelectorAll("#who-dots .who-dot"));
+      const baseSlides = track ? Array.from(track.querySelectorAll('.who-slide[data-base="true"]')) : [];
+      if (!track || !baseSlides.length) return;
+
+      // Build clones for seamless loop
+      const firstClone = baseSlides[0].cloneNode(true);
+      firstClone.dataset.clone = "true";
+      const lastClone = baseSlides[baseSlides.length - 1].cloneNode(true);
+      lastClone.dataset.clone = "true";
+      track.insertBefore(lastClone, baseSlides[0]);
+      track.appendChild(firstClone);
+
+      let slides = Array.from(track.children);
+      let index = 1; // start at first real slide
+      let timer;
+      let startX = null;
+      let startY = null;
+      let pointerActive = false;
+      const realCount = baseSlides.length;
+      const transitionCSS = "transform 0.8s cubic-bezier(0.7, 0.1, 0.2, 1)";
+      track.style.transition = transitionCSS;
+
+      function applyTransform(noAnim) {
+        if (noAnim) {
+          track.style.transition = "none";
+          track.style.transform = `translateX(-${index * 100}%)`;
+          // force reflow so the non-animated jump locks before restoring transition
+          void track.offsetHeight;
+          track.style.transition = transitionCSS;
+          return;
+        }
+        track.style.transition = transitionCSS;
+        track.style.transform = `translateX(-${index * 100}%)`;
+      }
+
+      function updateDots() {
+        const activeReal = ((index - 1 + realCount) % realCount);
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === activeReal));
+      }
+
+      function setIndex(next, noAnim = false) {
+        index = next;
+        applyTransform(noAnim);
+        slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+        updateDots();
+      }
+
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => setIndex(index + 1), 10000);
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => { setIndex(i + 1); resetTimer(); });
+      });
+
+      function handleSwipe(dx, dy) {
+        const threshold = 40;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > threshold) {
+          setIndex(index + (dx < 0 ? 1 : -1));
+          resetTimer();
+        }
+      }
+
+      function onPointerDown(e) {
+        pointerActive = true;
+        startX = e.clientX;
+        startY = e.clientY;
+      }
+
+      function onPointerUp(e) {
+        if (!pointerActive) return;
+        pointerActive = false;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        handleSwipe(dx, dy);
+      }
+
+      function onTouchStart(e) {
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+      }
+
+      function onTouchEnd(e) {
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        handleSwipe(dx, dy);
+      }
+
+      const gestureAreas = Array.from(document.querySelectorAll(".who-gesture"));
+      gestureAreas.forEach(area => {
+        area.addEventListener("pointerdown", onPointerDown);
+        area.addEventListener("pointerup", onPointerUp);
+        area.addEventListener("touchstart", onTouchStart, { passive: true });
+        area.addEventListener("touchend", onTouchEnd, { passive: true });
+      });
+
+      track.addEventListener("transitionend", (e) => {
+        if (e.propertyName !== "transform" || e.target !== track) return;
+        if (index === slides.length - 1) {
+          index = 1;
+          applyTransform(true);
+        } else if (index === 0) {
+          index = realCount;
+          applyTransform(true);
+        }
+        updateDots();
+      });
+
+      setIndex(1, true);
+      resetTimer();
+    })();
+
+    (function() {
+      const subject = document.getElementById("mail-subject");
+      const body = document.getElementById("mail-body");
+      const send = document.querySelector(".mail-actions .btn");
+      if (!subject || !body || !send) return;
+      const to = "info@prosandcons.ae";
+
+      function updateLink() {
+        const subjectVal = encodeURIComponent(subject.value || "");
+        const bodyRaw = body.value || "";
+        const bodyVal = encodeURIComponent(bodyRaw);
+        const isEmpty = bodyRaw.trim().length === 0;
+        send.href = `mailto:${to}?subject=${subjectVal}&body=${bodyVal}`;
+        send.classList.toggle("disabled", isEmpty);
+        send.setAttribute("aria-disabled", isEmpty ? "true" : "false");
+      }
+
+      subject.addEventListener("input", updateLink);
+      body.addEventListener("input", updateLink);
+      updateLink();
+    })();
+
+    (function() {
+      const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      if (!links.length) return;
+
+      function smoothScrollTo(target, extraOffset = 0) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (extraOffset !== 0) {
+          // small delay to layer the offset after the native scroll lands
+          setTimeout(() => window.scrollBy({ top: extraOffset, behavior: "smooth" }), 120);
+        }
+      }
+
+      function scrollToServices(target) {
+        const header = document.querySelector("header");
+        const headerHeight = header ? header.offsetHeight : 0;
+        const extra = 110; // push further into the section so the previous one isn't peeking
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight + extra;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+
+      function scrollToProjects(target) {
+        const grid = target.querySelector(".projects-grid");
+        const anchor = grid || target;
+        const rect = anchor.getBoundingClientRect();
+        const absTop = rect.top + window.pageYOffset;
+        const desiredTop = absTop + anchor.offsetHeight - window.innerHeight;
+        const maxTop = document.documentElement.scrollHeight - window.innerHeight;
+        const top = Math.max(0, Math.min(desiredTop, maxTop));
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+
+      links.forEach(link => {
+        link.addEventListener("click", (e) => {
+          const hash = link.getAttribute("href") || "";
+          if (!hash.startsWith("#")) return;
+          const id = hash.slice(1);
+          const target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+
+          if (id === "lets-talk") {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+            return;
+          }
+
+          if (id === "services") {
+            scrollToServices(target);
+            return;
+          }
+
+          if (id === "upcoming-projects") {
+            scrollToProjects(target);
+            return;
+          }
+
+          smoothScrollTo(target);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

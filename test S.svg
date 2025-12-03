@@ -1,0 +1,86 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m-1378.4-1378.4h2017.68v2017.68h-2017.68z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp2">
+			<path d="m-1078.21 179.85h640l-640 196.04z"/>
+		</clipPath>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(40.921,-40.921,2.722,2.722,298.319,338.121)">
+			<stop offset="0" stop-color="#c27e22"/>
+			<stop offset=".5" stop-color="#d4852b"/>
+			<stop offset="1" stop-color="#a44d02"/>
+		</linearGradient>
+		<linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(20.536,-20.536,2.722,2.722,300.803,299.772)">
+			<stop offset="0" stop-color="#c27e22"/>
+			<stop offset=".5" stop-color="#d4852b"/>
+			<stop offset="1" stop-color="#a44d02"/>
+		</linearGradient>
+		<linearGradient id="g3" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-20.565,20.565,-2.722,-2.722,338.355,337.035)">
+			<stop offset="0" stop-color="#c27e22"/>
+			<stop offset=".5" stop-color="#d4852b"/>
+			<stop offset="1" stop-color="#a44d02"/>
+		</linearGradient>
+		<linearGradient id="g4" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(104.733,-104.733,3.21,3.21,216.614,319.832)">
+			<stop offset="0" stop-color="#9e4501"/>
+			<stop offset=".481" stop-color="#d28524"/>
+			<stop offset="1" stop-color="#e8885b"/>
+		</linearGradient>
+		<linearGradient id="g5" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-104.641,104.641,-3.21,-3.21,423.091,316.927)">
+			<stop offset="0" stop-color="#9e4501"/>
+			<stop offset=".481" stop-color="#d28524"/>
+			<stop offset="1" stop-color="#e8885b"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: none;stroke: #d821fb;stroke-width: .4 } 
+		.s1 { fill: none;stroke: #1b257a;stroke-width: .4 } 
+		.s2 { fill: none;stroke: #bdc24b;stroke-width: 4.2 } 
+		.s3 { fill: #e7c380;stroke: #bdc24b;stroke-width: .4 } 
+		.s4 { fill: url(#g1);stroke: #bdc24b;stroke-width: .4 } 
+		.s5 { fill: url(#g2);stroke: #bdc24b;stroke-width: .4 } 
+		.s6 { fill: url(#g3);stroke: #bdc24b;stroke-width: .4 } 
+		.s7 { fill: url(#g4);stroke: #e98b5c;stroke-width: .4 } 
+		.s8 { fill: url(#g5);stroke: #e98b5c;stroke-width: .4 } 
+	</style>
+	<g id="Ubde-RelTFKWSEhMf4lAu">
+		<g id="Clip-Path: Ubde-RelTFKWSEhMf4lAu_clip" clip-path="url(#cp1)">
+		</g>
+		<path class="s0" d="m-1378.4-1378.4h2017.68v2017.68h-2017.68z"/>
+	</g>
+	<g id="MK8EC9wwKkIloOKM7LRxW">
+		<g id="Clip-Path: MK8EC9wwKkIloOKM7LRxW_clip" clip-path="url(#cp2)">
+		</g>
+		<path class="s1" d="m-1078.21 179.85h640l-640 196.04z"/>
+	</g>
+	<g id="hYtF5h-sjfL7EAq3ys33Q">
+		<path class="s2" d="m320 216.8l101.7 101.7-101.7 101.7-101.7-101.7z"/>
+	</g>
+	<g id="lQqhLdy9nU4noqpQ9FelF">
+		<path class="s3" d="m317.22 216.61l2.78-2.78 104.51 104.51-2.78 2.78z"/>
+	</g>
+	<g id="SDTNdR5V_2ckrnXQixQHv">
+		<path class="s3" d="m317.22 280.74l2.78-2.78 20.6 20.6-2.77 2.78z"/>
+	</g>
+	<g id="4Id_GK0jA5VykU0SBH09W">
+		<path class="s4" d="m296.96 336.76l40.92-40.92 2.72 2.72-40.92 40.92z"/>
+	</g>
+	<g id="BP6AaZO6PbHv1z6LREsxy">
+		<path class="s5" d="m299.44 298.41l20.54-20.54 2.72 2.73-20.54 20.53z"/>
+	</g>
+	<g id="zLfV5fdsNei4SJ8KAwo7M">
+		<path class="s6" d="m339.72 338.4l-20.57 20.56-2.72-2.72 20.56-20.57z"/>
+	</g>
+	<g id="MmNzChd89-awYiWvSLX4G">
+		<path class="s3" d="m296.96 336.78l2.78-2.78 22.18 22.19-2.77 2.77z"/>
+	</g>
+	<g id="9N0zbC6p2oXRVtocvgDjE">
+		<path class="s3" d="m215.33 318.66l2.78-2.77 104.51 104.51-2.78 2.77z"/>
+	</g>
+	<g id="BRQA4vr4szI-JzVN1bas7">
+		<path class="s7" d="m215.01 318.23l104.73-104.74 3.21 3.21-104.73 104.74z"/>
+	</g>
+	<g id="AsG66BuMbtNHqMs6a73z_">
+		<path class="s8" d="m424.7 318.53l-104.64 104.64-3.21-3.21 104.64-104.64z"/>
+	</g>
+</svg>
